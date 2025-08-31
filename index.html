@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeighborLink - Community Notice Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-people-group"></i>
+                <h1>NeighborLink</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-section="announcements">Announcements</a></li>
+                    <li><a href="#" data-section="events">Events</a></li>
+                    <li><a href="#" data-section="marketplace">Marketplace</a></li>
+                    <li><a href="#" data-section="contacts">Contacts</a></li>
+                </ul>
+            </nav>
+            <button id="admin-login" class="btn">Admin Login</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="announcements" class="active-section">
+            <div class="section-header">
+                <h2><i class="fas fa-bullhorn"></i> Announcements</h2>
+                <div class="filter-controls">
+                    <select id="announcement-filter">
+                        <option value="all">All Announcements</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+            </div>
+            <div class="posts-container" id="announcements-container">
+                <!-- Announcement posts will be loaded here -->
+            </div>
+        </section>
+
+        <section id="events">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-days"></i> Upcoming Events</h2>
+                <div class="filter-controls">
+                    <select id="events-filter">
+                        <option value="all">All Events</option>
+                        <option value="this-week">This Week</option>
+                        <option value="this-month">This Month</option>
+                        <option value="social">Social</option>
+                        <option value="meeting">Meeting</option>
+                    </select>
+                </div>
+            </div>
+            <div class="posts-container" id="events-container">
+                <!-- Event posts will be loaded here -->
+            </div>
+        </section>
+
+        <section id="marketplace">
+            <div class="section-header">
+                <h2><i class="fas fa-handshake"></i> Community Marketplace</h2>
+                <div class="filter-controls">
+                    <select id="marketplace-filter">
+                        <option value="all">All Listings</option>
+                        <option value="sell">For Sale</option>
+                        <option value="buy">Wanted</option>
+                        <option value="rent">For Rent</option>
+                        <option value="free">Free</option>
+                    </select>
+                </div>
+            </div>
+            <div class="posts-container" id="marketplace-container">
+                <!-- Marketplace posts will be loaded here -->
+            </div>
+        </section>
+
+       <!-- <section id="contacts">
+          <div class="section-header">
+                <h2><i class="fas fa-address-book"></i> Important Contacts</h2>
+            </div>
+            <div class="contacts-grid" id="contacts-container">
+                
+            </div>
+        </section> -->
+<section id="contacts">
+    <div class="section-header">
+        <h2><i class="fas fa-address-book"></i> Important Contacts</h2>
+    </div>
+    <div class="contacts-grid" id="contacts-container">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="contact-info">
+                <h3>Community Manager</h3>
+                <p>Maintenance & Issues</p>
+                <p><i class="fas fa-phone"></i> 555-1000</p>
+                <a href="mailto:manager@neighborlink.example">
+                    <i class="fas fa-envelope"></i> manager@neighborlink.example
+                </a>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="contact-info">
+                <h3>Security Desk</h3>
+                <p>24/7 Security</p>
+                <p><i class="fas fa-phone"></i> 555-2000</p>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-police-badge"></i>
+            </div>
+            <div class="contact-info">
+                <h3>Local Police (Non-emergency)</h3>
+                <p><i class="fas fa-phone"></i> 555-9111</p>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-eye"></i>
+            </div>
+            <div class="contact-info">
+                <h3>Neighborhood Watch Coordinator</h3>
+                <p>Safety Concerns</p>
+                <p><i class="fas fa-phone"></i> 555-3000</p>
+                <a href="mailto:watch@neighborlink.example">
+                    <i class="fas fa-envelope"></i> watch@neighborlink.example
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Panel</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <div id="admin-panel" style="display: none;">
+                <h3>Create New Post</h3>
+                <form id="new-post-form">
+                    <div class="form-group">
+                        <label for="post-section">Section</label>
+                        <select id="post-section" required>
+                            <option value="">Select section</option>
+                            <option value="announcements">Announcements</option>
+                            <option value="events">Events</option>
+                            <option value="marketplace">Marketplace</option>
+                            <option value="contacts">Contacts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-title">Title</label>
+                        <input type="text" id="post-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-content">Content</label>
+                        <textarea id="post-content" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group" id="post-category-group">
+                        <!-- Category options will be loaded based on section -->
+                    </div>
+                    <div class="form-group" id="event-date-group" style="display: none;">
+                        <label for="event-date">Event Date</label>
+                        <input type="date" id="event-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="post-expiry">Expiry Date (optional)</label>
+                        <input type="date" id="post-expiry">
+                    </div>
+                    <button type="submit" class="btn">Post</button>
+                </form>
+
+                <h3>Manage Posts</h3>
+                <div id="admin-posts-list">
+                    <!-- Existing posts for management will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About NeighborLink</h3>
+                    <p>Your community's digital notice board for announcements, events, and local exchanges.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-section="announcements">Announcements</a></li>
+                        <li><a href="#" data-section="events">Events</a></li>
+                        <li><a href="#" data-section="marketplace">Marketplace</a></li>
+                        <li><a href="#" data-section="contacts">Contacts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Get the App</h3>
+                    <p>Scan to download our mobile app (coming soon)</p>
+                    <div class="qr-placeholder"></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NeighborLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
